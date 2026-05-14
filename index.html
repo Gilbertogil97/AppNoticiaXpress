@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NOTÍCIA XPRESS | Informação Rápida, Precisa e Sem Rodeios</title>
+    <meta name="description" content="NOTÍCIA XPRESS – Informação rápida, precisa e sem rodeios. Cobertura completa de Angola, mundo, política, economia, desporto e tecnologia.">
+    <meta name="theme-color" content="#0a0c0f">
+    <meta name="author" content="Notícia Xpress">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter + Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fb;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #111827;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* ===== VARIÁVEIS ===== */
+        :root {
+            --primary: #FFD700;
+            --primary-dark: #E6BE00;
+            --primary-rgb: 255, 215, 0;
+            --dark: #0A0A0E;
+            --dark-soft: #1A1A24;
+            --gray-bg: #ffffff;
+            --text-dark: #111827;
+            --text-gray: #4B5563;
+            --border-light: #E5E7EB;
+            --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --card-hover: 0 30px 45px -15px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        /* ===== UTILITIES ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            background: var(--dark);
+            color: #E5E7EB;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+            font-size: 0.8rem;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .date-ticker {
+            background: rgba(255, 215, 0, 0.12);
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-weight: 500;
+            backdrop-filter: blur(2px);
+        }
+
+        .breaking-ticker {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 215, 0, 0.08);
+            padding: 5px 14px;
+            border-radius: 40px;
+        }
+
+        .breaking-ticker i {
+            color: var(--primary);
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .social-links i {
+            margin-left: 20px;
+            color: #9CA3AF;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .social-links a:hover i {
+            color: var(--primary);
+        }
+
+        /* ===== MAIN HEADER ===== */
+        .main-header {
+            background: var(--dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 18px 0;
+            gap: 24px;
+        }
+
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .logo-main h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFB347 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo-badge {
+            background: rgba(255, 215, 0, 0.15);
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .slogan {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #9CA3AF;
+            margin-top: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: #E5E7EB;
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        /* ===== NAVEGAÇÃO ===== */
+        .nav-menu {
+            background: var(--dark-soft);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
+            list-style: none;
+            padding: 8px 0;
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 10px 22px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #E5E7EB;
+            text-decoration: none;
+            transition: var(--transition);
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        /* ===== LAYOUT PRINCIPAL ===== */
+        .two-columns {
+            display: flex;
+            gap: 48px;
+            margin: 48px 0;
+            flex-wrap: wrap;
+        }
+
+        .main-content {
+            flex: 2.5;
+            min-width: 280px;
+        }
+
+        .sidebar {
+            flex: 1.2;
+            min-width: 280px;
+        }
+
+        /* ===== FEATURED HERO ===== */
+        .featured-news {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 0;
+            margin-bottom: 56px;
+            background: #fff;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .featured-img {
+            min-height: 380px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .featured-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0) 100%);
+        }
+
+        .featured-content {
+            padding: 40px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .featured-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            font-weight: 800;
+            font-size: 0.7rem;
+            padding: 5px 14px;
+            border-radius: 30px;
+            width: fit-content;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+            color: var(--dark);
+        }
+
+        .featured-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 18px;
+            color: var(--dark);
+        }
+
+        .featured-content p {
+            color: var(--text-gray);
+            margin-bottom: 28px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            border-bottom: 2px solid transparent;
+            width: fit-content;
+        }
+
+        .read-more:hover {
+            gap: 14px;
+            border-bottom-color: var(--primary);
+            color: #B8860B;
+        }
+
+        /* ===== SEÇÕES E CARDS ===== */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin: 40px 0 24px 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .section-link {
+            color: var(--text-gray);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .section-link:hover {
+            color: var(--primary-dark);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 30px;
+            margin-bottom: 48px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-light);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-hover);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.03);
+        }
+
+        .card-content {
+            padding: 22px 24px 26px;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .card-content p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* ===== SIDEBAR WIDGETS ===== */
+        .widget {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .widget-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid var(--primary);
+            padding-left: 16px;
+        }
+
+        .trending-list {
+            list-style: none;
+        }
+
+        .trending-list li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .trending-number {
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD700, #FFB347);
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .trending-list li a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: var(--transition);
+            flex: 1;
+        }
+
+        .trending-list li a:hover {
+            color: var(--primary-dark);
+        }
+
+        .video-widget-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .video-icon-badge {
+            background: var(--dark);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .video-widget-item:hover .video-icon-badge {
+            background: var(--primary);
+            color: var(--dark);
+            transform: scale(1.05);
+        }
+
+        .video-widget-item a {
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .info-card {
+            background: #F9FAFB;
+            border-radius: 20px;
+            padding: 12px 16px;
+            margin: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            border-left: 3px solid var(--primary);
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 50px;
+            border: 1px solid var(--border-light);
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+            background: #fff;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            padding: 14px 20px;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: #9CA3AF;
+            padding: 56px 0 32px;
+            margin-top: 48px;
+            border-top: 3px solid var(--primary);
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col p {
+            margin-top: 12px;
+            max-width: 280px;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .footer-col a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 32px;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 900px) {
+            .featured-news {
+                grid-template-columns: 1fr;
+            }
+            .featured-img {
+                min-height: 280px;
+            }
+            .two-columns {
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links li a {
+                padding: 6px 14px;
+                font-size: 0.75rem;
+            }
+            .featured-content h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container">
+        <div class="date-ticker">
+            <i class="far fa-calendar-alt" style="margin-right: 6px;"></i> 
+            Quinta-feira, 14 Maio 2026 · Luanda, Angola
+        </div>
+        <div class="breaking-ticker">
+            <i class="fas fa-circle" style="font-size: 0.55rem;"></i>
+            <span>ÚLTIMA HORA: Reforma fiscal aprovada com novas medidas</span>
+        </div>
+        <div class="social-links">
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- Header Principal -->
+<div class="main-header">
+    <div class="container header-flex">
+        <div class="logo-area">
+            <div class="logo-main">
+                <h1>NOTÍCIA XPRESS</h1>
+                <span class="logo-badge">PREMIUM</span>
+            </div>
+            <div class="slogan">INFORMAÇÃO RÁPIDA, PRECISA E SEM RODEIOS!</div>
+        </div>
+        <div class="header-actions">
+            <div class="action-btn"><i class="fas fa-search"></i></div>
+            <div class="action-btn"><i class="far fa-user-circle"></i></div>
+        </div>
+    </div>
+</div>
+
+<!-- Nav -->
+<div class="nav-menu">
+    <div class="container">
+        <ul class="nav-links">
+            <li><a href="#" class="active">Últimas</a></li>
+            <li><a href="#">Angola</a></li>
+            <li><a href="#">Mundo</a></li>
+            <li><a href="#">Política</a></li>
+            <li><a href="#">Economia</a></li>
+            <li><a href="#">Desporto</a></li>
+            <li><a href="#">Cultura</a></li>
+            <li><a href="#">Tecnologia</a></li>
+            <li><a href="#">Opinião</a></li>
+            <li><a href="#">Vídeos</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- Conteúdo -->
+<div class="container two-columns">
+    <div class="main-content">
+        <!-- Hero -->
+        <div class="featured-news">
+            <div class="featured-img" style="background-image: url('https://picsum.photos/id/135/900/650');"></div>
+            <div class="featured-content">
+                <span class="featured-category"><i class="fas fa-bolt"></i> EXCLUSIVO</span>
+                <h2>Reforma fiscal entra em vigor: veja o que muda no bolso dos angolanos</h2>
+                <p>Com impacto direto nos consumidores e empresas, o novo código tributário promete simplificação, mas especialistas alertam para adaptações necessárias ainda em 2026.</p>
+                <a href="#" class="read-more">Ler reportagem completa <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <!-- Últimas -->
+        <div class="section-header">
+            <h2 class="section-title">Últimas Notícias</h2>
+            <a href="#" class="section-link">Ver todas <i class="fas fa-chevron-right"></i></a>
+        </div>
+        <div class="news-grid">
+            <div class="card">
+                <img class="card-img" src="https://picsum.photos/id/20/400/260" alt="trânsito">
+                <div class="card-content">
+                    <div class="card-meta"><span><i class="far fa-clock"></i> 45 min</span> <span>Luanda</span></div>
+                    <h3>Trânsito intenso em Luanda causa atrasos nesta quinta-feira</h3>
+                    <p>Motoristas enfrentam congestionamentos em várias vias da capital devido a obras e aumento de fluxo de veículos.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img class="card-img" src="https://picsum.photos/id/29/400/260" alt="energia">
+                <div class="card-content">
+                    <div class="card-meta"><span><i class="far fa-clock"></i> 2h</span> <span>Energia</span></div>
+                    <h3>Nova lei de energia renovável promete reduzir custos no país</h3>
+                    <p>Governo aprova medidas para incentivar a produção de energia limpa beneficiando residências e empresas.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img class="card-img" src="https://picsum.photos/id/26/400/260" alt="seleção">
+                <div class="card-content">
+                    <div class="card-meta"><span><i class="far fa-clock"></i> 5h</span> <span>Desporto</span></div>
+                    <h3>Seleção nacional se prepara para campeonato africano</h3>
+                    <p>Jogadores e comissão técnica realizam treinos intensivos visando o torneio continental que inicia em breve.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Angola -->
+        <div class="section-header">
+            <h2 class="section-title">Angola · Análise</h2>
+            <a href="#" class="section-link">Mais em Angola <i class="fas fa-chevron-right"></i></a>
+        </div>
+        <div class="news-grid">
+            <div class="card">
+                <img class="card-img" src="https://picsum.photos/id/101/400/260" alt="infraestrutura">
+                <div class="card-content">
+                    <div class="card-meta">Investimento</div>
+                    <h3>Investimentos em infraestruturas crescem 25% este ano</h3>
+                    <p>Estradas, portos e aeroportos estão recebendo prioridade no orçamento nacional de 2026.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img class="card-img" src="https://picsum.photos/id/91/400/260" alt="educação">
+                <div class="card-content">
+                    <div class="card-meta">Educação</div>
+                    <h3>Educação digital se torna prioridade em escolas públicas</h3>
+                    <p>Iniciativas para melhorar o ensino digital estão sendo implementadas em todas as províncias.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img class="card-img" src="https://picsum.photos/id/169/400/260" alt="zona franca">
+                <div class="card-content">
+                    <div class="card-meta">Economia</div>
+                    <h3>Zona franca de Luanda atrai novos investidores estrangeiros</h3>
+                    <p>Projetos industriais e logísticos devem gerar mais de 2 mil empregos diretos até 2027.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mundo -->
+        <div class="section-header">
+            <h2 class="section-title">Mundo · Relações Globais</h2>
+            <a href="#" class="section-link">Internacional <i class="fas fa-chevron-right"></i></a>
+        </div>
+        <div class="news-grid">
+            <div class="card">
+                <img class="card-img" src="https://picsum.photos/id/123/400/260" alt="clima">
+                <div class="card-content">
+                    <div class="card-meta"><i class="fas fa-globe"></i> Cimeira</div>
+                    <h3>Conferência internacional discute metas para mudanças climáticas</h3>
+                    <p>Líderes globais definem novas metas para reduzir emissões de gases de efeito estufa.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img class="card-img" src="https://picsum.photos/id/31/400/260" alt="IA">
+                <div class="card-content">
+                    <div class="card-meta">Inovação</div>
+                    <h3>Inteligência artificial remodela o mercado de trabalho em 2026</h3>
+                    <p>Relatório aponta novas profissões e desafios para força de trabalho global.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="widget">
+            <div class="widget-title"><i class="fas fa-chart-line"></i> Mais Lidas</div>
+            <ul class="trending-list">
+                <li><span class="trending-number">1</span> <a href="#">Eleição em Luanda registra alta participação histórica</a></li>
+                <li><span class="trending-number">2</span> <a href="#">Investimentos em tecnologia crescem 20% no primeiro trimestre</a></li>
+                <li><span class="trending-number">3</span> <a href="#">Festival cultural atrai milhares de turistas à Ilha do Mussulo</a></li>
+                <li><span class="trending-number">4</span> <a href="#">Governo anuncia novo pacote de habitação social</a></li>
+                <li><span class="trending-number">5</span> <a href="#">Petróleo ultrapassa os $90 e anima economistas</a></li>
+            </ul>
+        </div>
+
+        <div class="widget">
+            <div class="widget-title"><i class="fas fa-video"></i> Destaques em Vídeo</div>
+            <div class="video-widget-item">
+                <div class="video-icon-badge"><i class="fas fa-play"></i></div>
+                <a href="#">Resumo da seleção nacional · análise tática</a>
+            </div>
+            <div class="video-widget-item">
+                <div class="video-icon-badge"><i class="fas fa-microphone-alt"></i></div>
+                <a href="#">Entrevista com ministro da Economia: “Angola no rumo certo”</a>
+            </div>
+            <div class="video-widget-item">
+                <div class="video-icon-badge"><i class="fas fa-camera-retro"></i></div>
+                <a href="#">Cobertura especial do Festival Cultural de Luanda</a>
+            </div>
+        </div>
+
+        <div class="widget">
+            <div class="widget-title"><i class="fas fa-chart-simple"></i> Indicadores</div>
+            <div class="info-card"><span>🌤️ Clima Luanda:</span> <strong>28°C · Ensolarado</strong></div>
+            <div class="info-card"><span>💱 Câmbio (USD/AOA):</span> <strong>848,50 Kz</strong></div>
+            <div class="info-card"><span>📊 Brent Petróleo:</span> <strong>$89,20</strong></div>
+            <div class="info-card"><span>🏦 Taxa de juro:</span> <strong>19,5%</strong></div>
+            <hr style="margin: 20px 0; border-color: var(--border-light);">
+            <p style="font-weight: 700; margin-bottom: 16px;">⚡ Últimas manchetes</p>
+            <ul style="list-style: none;">
+                <li style="margin-bottom: 12px;">✈️ <a href="#" style="text-decoration:none;">Novo aeroporto internacional agiliza voos diretos para Europa</a></li>
+                <li>🏠 <a href="#" style="text-decoration:none;">Programas de habitação popular são lançados em 4 províncias</a></li>
+            </ul>
+        </div>
+
+        <div class="widget">
+            <div class="widget-title"><i class="far fa-envelope"></i> Newsletter Premium</div>
+            <p style="margin-bottom: 16px;">Receba as principais notícias todas as manhãs.</p>
+            <input type="email" placeholder="O seu melhor e-mail" class="newsletter-input">
+            <button class="btn-primary">Assinar Agora <i class="fas fa-arrow-right"></i></button>
+            <p style="font-size: 0.65rem; margin-top: 12px; color: #6B7280;">Ao assinar concorda com os nossos Termos de Privacidade.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 style="color: var(--primary); margin-bottom: 12px;">NOTÍCIA XPRESS</h3>
+                <p>Jornalismo de qualidade, compromisso com a verdade. Fundado em 2018, somos referência em análise independente e credibilidade.</p>
+            </div>
+            <div class="footer-col">
+                <h4 style="color: var(--primary);">Contacto</h4>
+                <p><i class="far fa-envelope"></i> <a href="mailto:redacao@noticiaxpress.ao">redacao@noticiaxpress.ao</a></p>
+                <p><i class="fas fa-phone-alt"></i> +244 956 131 505</p>
+                <p><i class="fas fa-map-marker-alt"></i> Luanda, Maianga, Rua do Jornalismo</p>
+            </div>
+            <div class="footer-col">
+                <h4 style="color: var(--primary);">Links úteis</h4>
+                <p><a href="#">Sobre nós</a> | <a href="#">Código de Ética</a><br>
+                <a href="#">Anuncie connosco</a> | <a href="#">Termos e condições</a><br>
+                <a href="#">Política de cookies</a></p>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 NOTÍCIA XPRESS — Informação Rápida, Precisa e Sem Rodeios! Todos os direitos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Tiny script para manter data dinâmica -->
+<script>
+    const dataAtual = new Date();
+    const opcoes = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const dataFormatada = dataAtual.toLocaleDateString('pt-PT', opcoes);
+    const dataElemento = document.querySelector('.date-ticker');
+    if (dataElemento) {
+        dataElemento.innerHTML = `<i class="far fa-calendar-alt" style="margin-right: 6px;"></i> ${dataFormatada.charAt(0).toUpperCase() + dataFormatada.slice(1)} · Luanda, Angola`;
+    }
+</script>
+</body>
+</html>
